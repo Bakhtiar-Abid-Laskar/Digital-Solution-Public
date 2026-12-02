@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --navy-950: #061a52;
+  --navy-900: #0a1f5c;
+  --navy-800: #0b2a7a;
+  --blue-600: #0a6cff;
+  --blue-500: #1e88ff;
+  --ink: #0b1b4d;
+  --body: #4b5563;
+  --surface: #ffffff;
+  --surface-alt: #f3f6fb;
+  --border: #e3e8f2;
+  --whatsapp: #25d366;
+  --white-80: rgba(255, 255, 255, 0.8);
+}
+
+@theme inline {
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-blue-600: var(--blue-600);
+  --color-blue-500: var(--blue-500);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-border: var(--border);
+  --color-whatsapp: var(--whatsapp);
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--body);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--blue-600);
+    outline-offset: 2px;
+  }
+}
+
+.ds-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 768px) {
+  .ds-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.ds-card-shadow {
+  box-shadow: 0 2px 10px rgba(11, 27, 77, 0.06);
+}
+
+.ds-card-shadow-hover:hover {
+  box-shadow: 0 10px 24px rgba(11, 27, 77, 0.14);
+}
+
+.ds-btn-primary-shadow {
+  box-shadow: 0 6px 16px rgba(10, 108, 255, 0.35);
+}
+
+.ds-hero-bg {
+  background:
+    radial-gradient(
+      circle at 78% 72%,
+      rgba(30, 136, 255, 0.42) 0%,
+      rgba(10, 108, 255, 0.18) 28%,
+      transparent 58%
+    ),
+    radial-gradient(circle at 62% 20%, rgba(30, 136, 255, 0.18) 0%, transparent 45%),
+    linear-gradient(125deg, #07194b 0%, var(--navy-900) 40%, var(--navy-800) 76%, #0d3a9e 100%);
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  25% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsapp-pulse 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-whatsapp-pulse {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

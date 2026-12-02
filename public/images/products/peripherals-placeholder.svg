@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Peripherals and Accessories placeholder">
+  <!-- TODO: Replace with real peripherals product photo -->
+  <rect width="640" height="480" fill="#F3F6FB" />
+  <rect x="110" y="135" width="320" height="150" rx="10" fill="#FFFFFF" stroke="#C5D4EC" stroke-width="3" />
+  <g fill="#DCE8FA">
+    <rect x="132" y="158" width="28" height="22" rx="3" />
+    <rect x="168" y="158" width="28" height="22" rx="3" />
+    <rect x="204" y="158" width="28" height="22" rx="3" />
+    <rect x="240" y="158" width="28" height="22" rx="3" />
+    <rect x="276" y="158" width="28" height="22" rx="3" />
+    <rect x="312" y="158" width="28" height="22" rx="3" />
+    <rect x="348" y="158" width="60" height="22" rx="3" />
+    <rect x="132" y="190" width="44" height="22" rx="3" />
+    <rect x="184" y="190" width="28" height="22" rx="3" />
+    <rect x="220" y="190" width="28" height="22" rx="3" />
+    <rect x="256" y="190" width="28" height="22" rx="3" />
+    <rect x="292" y="190" width="28" height="22" rx="3" />
+    <rect x="328" y="190" width="80" height="22" rx="3" />
+    <rect x="184" y="222" width="150" height="22" rx="3" fill="#0A6CFF" fill-opacity="0.22" />
+  </g>
+  <rect x="466" y="165" width="68" height="106" rx="34" fill="#FFFFFF" stroke="#0A6CFF" stroke-width="3" />
+  <line x1="500" y1="165" x2="500" y2="210" stroke="#C5D4EC" stroke-width="2" />
+  <rect x="495" y="182" width="10" height="20" rx="5" fill="#0A6CFF" />
+  <text x="320" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#0B1B4D">PERIPHERALS &amp; ACCESSORIES</text>
+  <text x="320" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4B5563">Keyboards • Mice • Monitors • Cables</text>
+</svg>
