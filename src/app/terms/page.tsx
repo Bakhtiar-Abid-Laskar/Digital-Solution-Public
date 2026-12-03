@@ -28,8 +28,17 @@ export default function TermsPage() {
             </h2>
             <p className="mt-2">
               This website provides information about IT products and services offered by{" "}
-              {siteConfig.name} ({siteConfig.address}). Product listings and service descriptions
-              are informational and do not constitute an online checkout or binding offer.
+              {siteConfig.name} (
+              <a
+                href={siteConfig.social.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--blue-600)] hover:underline"
+              >
+                {siteConfig.address}
+              </a>
+              ). Product listings and service descriptions are informational and do not constitute
+              an online checkout or binding offer.
             </p>
           </div>
 

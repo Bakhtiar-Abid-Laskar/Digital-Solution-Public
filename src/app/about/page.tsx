@@ -100,7 +100,14 @@ export default function AboutPage() {
               />
             </div>
             <p className="mt-2.5 text-center text-[13px] text-[var(--body)]">
-              {siteConfig.address}
+              <a
+                href={siteConfig.social.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[var(--blue-600)] hover:underline"
+              >
+                {siteConfig.address}
+              </a>
             </p>
           </div>
         </div>

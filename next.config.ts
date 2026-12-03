@@ -39,6 +39,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["10.10.10.248"],
   images: {
     formats: ["image/avif", "image/webp"],
   },

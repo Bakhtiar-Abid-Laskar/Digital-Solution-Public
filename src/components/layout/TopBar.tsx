@@ -10,10 +10,16 @@ export function TopBar() {
     <div className="bg-[var(--navy-900)] text-white">
       <div className="ds-container flex min-h-[36px] items-center justify-between gap-3 py-1.5 text-[11.5px] xl:min-h-[40px] xl:text-[12px]">
         {/* Address - desktop & tablet */}
-        <div className="hidden items-center gap-1.5 text-white/90 md:flex">
+        <a
+          href={siteConfig.social.maps}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("click_get_directions", { location: "topbar" })}
+          className="hidden items-center gap-1.5 text-white/90 transition-colors hover:text-white hover:underline md:flex"
+        >
           <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--blue-500)]" aria-hidden="true" />
           <span>{siteConfig.address}</span>
-        </div>
+        </a>
 
         {/* Mobile phones + WhatsApp */}
         <div className="flex w-full items-center justify-between md:w-auto md:justify-end md:gap-4">

@@ -69,10 +69,10 @@ export type SiteConfig = {
 export const siteConfig: SiteConfig = {
   name: "Digital Solution",
   tagline: "Smart Solution for a Digital Future",
-  address: "Rangirkhari Tarani Road, Shop No. 10, Silchar, Assam",
+  address: "Rangirkhari Tarani Road, Silchar, Assam",
   shortLocation: "Silchar, Assam",
   phones: ["7002204047", "7002611748"],
-  email: "digitalsolution21@gmail.com",
+  email: "digitalsolutionsilchar@gmail.com",
   whatsapp: "917002204047",
   whatsappDisplay: "+91 7002204047",
   whatsappUrl: "https://wa.me/917002204047?text=Hello%20Digital%20Solution",
@@ -84,7 +84,7 @@ export const siteConfig: SiteConfig = {
     // TODO: Replace placeholder URLs with actual Digital Solution Facebook, Instagram, and Google Maps links
     facebook: "https://www.facebook.com/#todo-digital-solution-facebook",
     instagram: "https://www.instagram.com/#todo-digital-solution-instagram",
-    maps: "https://maps.google.com/?q=Rangirkhari+Tarani+Road+Silchar+Assam#todo-exact-maps-link",
+    maps: "https://maps.app.goo.gl/8X5Ge3wPKneDFcyd6",
   },
   stats: [
     {
@@ -129,10 +129,10 @@ export const siteConfig: SiteConfig = {
       "We provide reliable IT solutions including Computer & Laptop Sales & Service, CCTV, Biometric, Networking and all kinds of IT Products Sales & Service.",
     primaryCta: { label: "OUR SERVICES", href: "/services" },
     secondaryCta: { label: "CONTACT US", href: "/contact" },
-    // TODO: Replace composite placeholder with final transparent hero cluster artwork from designer/mockup
-    image: "/images/hero/hero-cluster.webp",
+    // Optimised transparent WebP hardware composition
+    image: "/images/digital-solution-hero-products.webp",
     imageAlt:
-      "Desktop gaming tower, silver laptop, dome and bullet CCTV cameras, biometric attendance terminal, and network switch",
+      "RGB desktop PC tower, silver laptop, dome and bullet CCTV cameras, biometric attendance machine, and network switch with Ethernet cables",
   },
   featureStrip: [
     {
@@ -173,8 +173,7 @@ export const siteConfig: SiteConfig = {
     cta: { label: "ABOUT US", href: "/about" },
     // TODO: Replace placeholder SVG with real shop front photo (800x600) showing Digital Solution signboard
     shopImage: "/images/shop/shop-front-placeholder.svg",
-    shopImageAlt:
-      "Digital Solution storefront at Rangirkhari Tarani Road, Shop No. 10, Silchar, Assam",
+    shopImageAlt: "Digital Solution storefront at Rangirkhari Tarani Road, Silchar, Assam",
   },
   footer: {
     description:

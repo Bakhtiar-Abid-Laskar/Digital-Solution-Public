@@ -120,7 +120,15 @@ export function Footer() {
                   className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue-500)]"
                   aria-hidden="true"
                 />
-                <span>{siteConfig.address}</span>
+                <a
+                  href={siteConfig.social.maps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("click_get_directions", { location: "footer_address" })}
+                  className="hover:text-white hover:underline"
+                >
+                  {siteConfig.address}
+                </a>
               </li>
 
               <li className="flex items-start gap-2.5">

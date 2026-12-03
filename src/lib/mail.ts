@@ -62,7 +62,7 @@ async function sendHtmlEmail({
         html: `
           <div style="font-family: Arial, sans-serif; color: #0B1B4D; line-height: 1.6;">
             <h2 style="margin-bottom: 8px;">Thank you, ${escapeHtml(visitorName || "Customer")}!</h2>
-            <p>Your request has been received by <strong>${escapeHtml(siteConfig.name)}</strong> (${escapeHtml(siteConfig.address)}).</p>
+            <p>Your request has been received by <strong>${escapeHtml(siteConfig.name)}</strong> (<a href="${siteConfig.social.maps}">${escapeHtml(siteConfig.address)}</a>).</p>
             <p>Our team will contact you shortly. For urgent help, please call <a href="tel:+91${siteConfig.phones[0]}">${siteConfig.phones[0]}</a> or <a href="tel:+91${siteConfig.phones[1]}">${siteConfig.phones[1]}</a>.</p>
           </div>
         `,

@@ -45,7 +45,18 @@ export default function ContactPage() {
                     <p className="font-heading text-[13px] font-bold text-[var(--ink)] uppercase">
                       Visit Us
                     </p>
-                    <p className="mt-0.5 text-[var(--body)]">{siteConfig.address}</p>
+                    <p className="mt-0.5 text-[var(--body)]">
+                      <TrackedAnchor
+                        href={siteConfig.social.maps}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        eventName="click_get_directions"
+                        eventParams={{ location: "contact_page_address" }}
+                        className="hover:text-[var(--blue-600)] hover:underline"
+                      >
+                        {siteConfig.address}
+                      </TrackedAnchor>
+                    </p>
                     <TrackedAnchor
                       href={siteConfig.social.maps}
                       target="_blank"

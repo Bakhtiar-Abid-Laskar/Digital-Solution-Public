@@ -59,7 +59,7 @@ export function getLocalBusinessSchema() {
     email: siteConfig.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Rangirkhari Tarani Road, Shop No. 10",
+      streetAddress: "Rangirkhari Tarani Road",
       addressLocality: "Silchar",
       addressRegion: "Assam",
       addressCountry: "IN",
@@ -100,7 +100,7 @@ export function getServiceSchema(service: Service) {
       telephone: `+91-${siteConfig.phones[0]}`,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Rangirkhari Tarani Road, Shop No. 10",
+        streetAddress: "Rangirkhari Tarani Road",
         addressLocality: "Silchar",
         addressRegion: "Assam",
         addressCountry: "IN",

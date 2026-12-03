@@ -7,10 +7,8 @@ test.describe("Home page functional checks", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
 
-    await expect(
-      page.getByText("Rangirkhari Tarani Road, Shop No. 10, Silchar, Assam").first()
-    ).toBeVisible();
-    await expect(page.getByText("digitalsolution21@gmail.com").first()).toBeVisible();
+    await expect(page.getByText("Rangirkhari Tarani Road, Silchar, Assam").first()).toBeVisible();
+    await expect(page.getByText("digitalsolutionsilchar@gmail.com").first()).toBeVisible();
     await expect(page.getByText("7002204047").first()).toBeVisible();
     await expect(page.getByText("7002611748").first()).toBeVisible();
 

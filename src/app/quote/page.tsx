@@ -50,7 +50,16 @@ export default function QuotePage() {
                     className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue-600)]"
                     aria-hidden="true"
                   />
-                  <span className="text-[var(--body)]">{siteConfig.address}</span>
+                  <TrackedAnchor
+                    href={siteConfig.social.maps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    eventName="click_get_directions"
+                    eventParams={{ location: "quote_page" }}
+                    className="text-[var(--body)] hover:text-[var(--blue-600)] hover:underline"
+                  >
+                    {siteConfig.address}
+                  </TrackedAnchor>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Phone
