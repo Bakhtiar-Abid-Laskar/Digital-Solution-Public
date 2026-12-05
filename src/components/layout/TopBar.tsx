@@ -62,7 +62,7 @@ export function TopBar() {
               href={siteConfig.social.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Digital Solution on Facebook"
+              aria-label="Facebook"
               className="hidden h-6 w-6 items-center justify-center rounded-full border border-white/35 text-white/90 transition-colors hover:border-white hover:bg-white hover:text-[var(--navy-900)] md:inline-flex"
             >
               <FaFacebookF className="h-3 w-3" aria-hidden="true" />
@@ -71,7 +71,7 @@ export function TopBar() {
               href={siteConfig.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Digital Solution on Instagram"
+              aria-label="Instagram"
               className="hidden h-6 w-6 items-center justify-center rounded-full border border-white/35 text-white/90 transition-colors hover:border-white hover:bg-white hover:text-[var(--navy-900)] md:inline-flex"
             >
               <FaInstagram className="h-3 w-3" aria-hidden="true" />

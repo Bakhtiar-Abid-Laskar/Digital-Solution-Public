@@ -33,7 +33,7 @@ export const galleryItems: GalleryItem[] = [
     id: "office-network-setup",
     title: "Office Network Setup",
     category: "Office Network Setup",
-    image: "/images/work/office-network-setup.png",
+    image: "/images/work/office-network-setup.webp",
     alt: "Structured rack patch panel and office network cabling setup",
     featuredOnHome: true,
   },

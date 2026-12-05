@@ -8,8 +8,9 @@ import { QuoteTriggerButton } from "@/components/forms/QuoteTriggerButton";
 import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata: Metadata = buildMetadata({
-  title: "IT Services in Silchar – Digital Solution",
-  description: "Laptop repair, CCTV installation, biometric systems, networking and AMC.",
+  title: "IT Services in Silchar & Barak Valley | Digital Solution",
+  description:
+    "Computer and laptop repair, CCTV installation, biometric attendance systems, office networking, IT products, and AMC support across Silchar and Barak Valley.",
   path: "/services",
 });
 
@@ -18,7 +19,7 @@ export default function ServicesPage() {
     <>
       <PageBanner
         title="Our Services"
-        subtitle="Complete IT Solutions for Your Business & Home in Silchar, Assam."
+        subtitle="Complete IT Solutions for Your Business & Home in Silchar and Across Barak Valley, Assam."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
 

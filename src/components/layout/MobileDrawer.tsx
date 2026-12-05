@@ -31,7 +31,7 @@ export function MobileDrawer({ open, onOpenChange, pathname }: MobileDrawerProps
           aria-describedby={undefined}
           className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[340px] flex-col bg-white shadow-2xl"
         >
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3.5">
+          <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5">
             <Dialog.Title className="sr-only">Mobile Navigation Menu</Dialog.Title>
             <Logo variant="header" />
             <Dialog.Close

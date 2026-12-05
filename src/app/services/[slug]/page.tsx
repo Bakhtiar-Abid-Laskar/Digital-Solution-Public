@@ -7,13 +7,15 @@ import { FaWhatsapp } from "react-icons/fa";
 import { getServiceBySlug, services } from "@/content/services";
 import { galleryItems } from "@/content/gallery";
 import { siteConfig } from "@/content/site";
-import { buildMetadata, getServiceSchema } from "@/lib/seo";
+import { serviceFaqs } from "@/content/faqs";
+import { buildMetadata, getFaqSchema, getServiceSchema } from "@/lib/seo";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { CheckItem } from "@/components/ui/CheckItem";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { QuoteTriggerButton } from "@/components/forms/QuoteTriggerButton";
 import { TrackedAnchor } from "@/components/ui/TrackedAnchor";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
 
 type ServiceDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -27,11 +29,15 @@ export async function generateMetadata({ params }: ServiceDetailPageProps): Prom
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) {
-    return buildMetadata({
-      title: "Service Not Found – Digital Solution",
-      description: "Explore IT services from Digital Solution in Silchar, Assam.",
-      path: `/services/${slug}`,
-    });
+    return {
+      ...buildMetadata({
+        title: "Service Not Found – Digital Solution",
+        description:
+          "Explore IT services from Digital Solution in Silchar and Barak Valley, Assam.",
+        path: `/services/${slug}`,
+      }),
+      robots: { index: false, follow: false },
+    };
   }
 
   return buildMetadata({
@@ -51,7 +57,9 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
 
   const relatedWork = galleryItems.filter((item) => item.category === service.galleryCategory);
   const otherServices = services.filter((s) => s.slug !== service.slug);
+  const faqs = serviceFaqs[service.slug] ?? [];
   const serviceSchema = getServiceSchema(service);
+  const faqSchema = faqs.length > 0 ? getFaqSchema(faqs) : null;
 
   return (
     <>
@@ -74,8 +82,12 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
             </h2>
             <p className="mt-3 text-[15.5px] leading-[1.65] text-[var(--body)]">{service.intro}</p>
 
-            <h3 className="font-heading mt-6 text-[16px] font-bold text-[var(--ink)] uppercase">
-              What We Offer
+            <h3 className="font-heading mt-6 flex items-center gap-2 text-[16px] font-bold text-[var(--ink)] uppercase">
+              <span>What We Offer</span>
+              <InfoTooltip
+                label="Service area coverage information"
+                content="Available at our Rangirkhari Tarani Road store in Silchar and via on-site support across Barak Valley (Cachar, Karimganj, and Hailakandi), Mon–Sat 10:30 AM – 7:00 PM."
+              />
             </h3>
             <ul className="mt-3 space-y-2.5">
               {service.offerings.map((offering) => (
@@ -112,6 +124,50 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         </div>
       </section>
 
+      {/* Common Problems & Service Process */}
+      <section className="border-t border-[var(--border)] bg-[var(--surface-alt)] py-10 md:py-12">
+        <div className="ds-container grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="ds-card-shadow rounded-[6px] border border-[var(--border)] bg-white p-6 lg:col-span-5">
+            <h2 className="font-heading text-[19px] font-bold text-[var(--ink)] uppercase">
+              What Problems Does This Service Solve?
+            </h2>
+            <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">
+              Common issues we resolve for homes, shops, schools, and offices in Silchar and across
+              Barak Valley:
+            </p>
+            <ul className="mt-4 space-y-2.5">
+              {service.problems.map((problem) => (
+                <CheckItem key={problem} text={problem} />
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7">
+            <h2 className="font-heading text-[19px] font-bold text-[var(--ink)] uppercase md:text-[21px]">
+              How Does Our {service.title} Process Work?
+            </h2>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {service.process.map((item) => (
+                <div
+                  key={item.step}
+                  className="ds-card-shadow rounded-[6px] border border-[var(--border)] bg-white p-5"
+                >
+                  <span className="font-heading inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[var(--blue-600)] text-[13px] font-bold text-white">
+                    {item.step}
+                  </span>
+                  <h3 className="font-heading mt-3 text-[15px] font-bold text-[var(--ink)] uppercase">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[var(--body)]">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Related recent work */}
       {relatedWork.length > 0 && (
         <section className="border-t border-[var(--border)] bg-[var(--surface-alt)] py-10">
@@ -138,6 +194,28 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                     {item.title}
                   </p>
                 </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Frequently Asked Questions */}
+      {faqs.length > 0 && (
+        <section className="border-t border-[var(--border)] bg-[var(--surface-alt)] py-10 md:py-12">
+          <div className="ds-container max-w-[900px]">
+            <SectionTitle title="FREQUENTLY ASKED QUESTIONS" />
+            <div className="mt-6 space-y-3.5">
+              {faqs.map((faq) => (
+                <div
+                  key={faq.q}
+                  className="ds-card-shadow rounded-[6px] border border-[var(--border)] bg-white p-5"
+                >
+                  <h3 className="font-heading text-[15.5px] font-bold text-[var(--ink)]">
+                    {faq.q}
+                  </h3>
+                  <p className="mt-1.5 text-[14.5px] leading-[1.6] text-[var(--body)]">{faq.a}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -188,6 +266,12 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
     </>
   );
 }

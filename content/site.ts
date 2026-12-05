@@ -77,22 +77,21 @@ export const siteConfig: SiteConfig = {
   whatsappDisplay: "+91 7002204047",
   whatsappUrl: "https://wa.me/917002204047?text=Hello%20Digital%20Solution",
   hours: [
-    { days: "Mon - Sat", time: "9:00 AM - 7:00 PM" },
+    { days: "Mon - Sat", time: "10:30 AM - 7:00 PM" },
     { days: "Sunday", time: "Closed" },
   ],
   social: {
-    // TODO: Replace placeholder URLs with actual Digital Solution Facebook, Instagram, and Google Maps links
-    facebook: "https://www.facebook.com/#todo-digital-solution-facebook",
-    instagram: "https://www.instagram.com/#todo-digital-solution-instagram",
+    facebook: "https://www.facebook.com/digitalsolutionsilchar/",
+    instagram: "https://www.instagram.com/digitalsolutionsilchar/",
     maps: "https://maps.app.goo.gl/8X5Ge3wPKneDFcyd6",
   },
   stats: [
     {
       id: "experience",
-      value: "8+",
-      numericValue: 8,
+      value: "12+",
+      numericValue: 12,
       suffix: "+",
-      label: "Years of Experience",
+      label: "Years Experience",
       icon: "users",
     },
     {
@@ -118,6 +117,7 @@ export const siteConfig: SiteConfig = {
     { label: "SERVICES", href: "/services", hasDropdown: true },
     { label: "PRODUCTS", href: "/products" },
     { label: "GALLERY", href: "/gallery" },
+    { label: "BLOG", href: "/blog" },
     { label: "CONTACT US", href: "/contact" },
   ],
   hero: {
@@ -184,6 +184,7 @@ export const siteConfig: SiteConfig = {
       { label: "Services", href: "/services" },
       { label: "Products", href: "/products" },
       { label: "Gallery", href: "/gallery" },
+      { label: "Blog", href: "/blog" },
       { label: "Contact Us", href: "/contact" },
     ],
     creditPrefix: "Designed with",

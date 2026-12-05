@@ -8,8 +8,18 @@ import { TopBar } from "@/components/layout/TopBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { buildMetadata, getLocalBusinessSchema, siteUrl } from "@/lib/seo";
+import { CookieConsentProvider } from "@/components/analytics/CookieConsentContext";
+import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
+import {
+  buildMetadata,
+  getLocalBusinessSchema,
+  getOrganizationSchema,
+  getWebsiteSchema,
+  siteUrl,
+} from "@/lib/seo";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -27,10 +37,18 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "64x64" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   ...buildMetadata({
-    title: "Digital Solution – Computer, CCTV & Biometric Services in Silchar",
+    title: "Digital Solution | IT, CCTV & Laptop Service in Silchar",
     description:
-      "Computer and laptop sales and service, CCTV, biometric, networking and IT products in Silchar, Assam. Call 7002204047.",
+      "12+ years in Silchar & Barak Valley: computer & laptop sales and repair, CCTV cameras, biometric attendance, networking, IT products & AMC. Call 7002204047.",
     path: "/",
   }),
 };
@@ -41,6 +59,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const localBusinessJsonLd = getLocalBusinessSchema();
+  const organizationJsonLd = getOrganizationSchema();
+  const websiteJsonLd = getWebsiteSchema();
 
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
@@ -53,23 +73,36 @@ export default function RootLayout({
         </a>
 
         <MotionProvider>
-          <QuoteProvider>
-            <TopBar />
-            <Header />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-            <WhatsAppFloat />
-            <QuoteModal />
-          </QuoteProvider>
+          <CookieConsentProvider>
+            <QuoteProvider>
+              <TopBar />
+              <Header />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+              <WhatsAppFloat />
+              <MobileStickyBar />
+              <ScrollToTop />
+              <CookieConsentBanner />
+              <QuoteModal />
+            </QuoteProvider>
+            <GoogleAnalytics />
+          </CookieConsentProvider>
         </MotionProvider>
 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
-        <GoogleAnalytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
       </body>
     </html>
   );

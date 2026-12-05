@@ -15,7 +15,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const baseClasses =
-  "group inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-[4px] px-5 font-heading text-[13px] font-semibold tracking-[0.04em] uppercase transition-colors duration-200 cursor-pointer whitespace-nowrap";
+  "group inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-[4px] px-5 font-heading text-[13px] font-semibold tracking-[0.04em] uppercase transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;

@@ -4,9 +4,9 @@ import { buildMetadata } from "@/lib/seo";
 import { PageBanner } from "@/components/ui/PageBanner";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Terms of Use – Digital Solution, Silchar",
+  title: "Terms of Service | Digital Solution, Silchar, Assam",
   description:
-    "Website terms and general service conditions for Digital Solution in Silchar, Assam.",
+    "Review the terms of service governing website usage, IT product enquiries, service quotations, and support requests with Digital Solution in Silchar.",
   path: "/terms",
 });
 
@@ -19,9 +19,15 @@ export default function TermsPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Terms" }]}
       />
 
-      {/* TODO: Review legal copy with Digital Solution business owner before launch */}
       <section className="bg-white py-10 md:py-14">
         <div className="ds-container max-w-[820px] space-y-6 text-[15px] leading-[1.7] text-[var(--body)]">
+          <div className="rounded-[6px] border border-[var(--border)] bg-[var(--surface-alt)] px-4 py-3 text-[13.5px] text-[var(--ink)]">
+            <strong>Last updated:</strong> December 5, 2026 —{" "}
+            <span className="text-[var(--body)]">
+              General website terms; pending final owner legal review.
+            </span>
+          </div>
+
           <div>
             <h2 className="font-heading text-[18px] font-bold text-[var(--ink)] uppercase">
               1. Website Purpose
@@ -33,7 +39,7 @@ export default function TermsPage() {
                 href={siteConfig.social.maps}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--blue-600)] hover:underline"
+                className="font-semibold text-[#0052CC] underline underline-offset-2 hover:text-[var(--ink)]"
               >
                 {siteConfig.address}
               </a>
@@ -72,7 +78,7 @@ export default function TermsPage() {
               For questions, contact{" "}
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="font-semibold text-[var(--blue-600)] hover:underline"
+                className="font-semibold text-[#0052CC] underline underline-offset-2 hover:text-[var(--ink)]"
               >
                 {siteConfig.email}
               </a>

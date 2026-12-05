@@ -29,7 +29,9 @@ export function Logo({ variant = "header", className }: LogoProps) {
         unoptimized
         className={cn(
           "object-contain",
-          isFooter ? "h-[76px] w-[76px]" : "h-[62px] w-[62px] xl:h-[74px] xl:w-[74px]"
+          isFooter
+            ? "h-[104px] w-[104px]"
+            : "h-[84px] w-[84px] sm:h-[88px] sm:w-[88px] xl:h-[104px] xl:w-[104px]"
         )}
       />
     </Link>

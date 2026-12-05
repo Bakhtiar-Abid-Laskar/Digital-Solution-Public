@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { getBreadcrumbSchema } from "@/lib/seo";
 
 type BreadcrumbItem = {
   label: string;
@@ -13,6 +14,8 @@ type PageBannerProps = {
 };
 
 export function PageBanner({ title, subtitle, breadcrumbs }: PageBannerProps) {
+  const breadcrumbSchema = getBreadcrumbSchema(breadcrumbs);
+
   return (
     <section className="ds-hero-bg relative overflow-hidden py-10 text-white md:py-14">
       {/* Subtle circuit line accent */}
@@ -63,6 +66,11 @@ export function PageBanner({ title, subtitle, breadcrumbs }: PageBannerProps) {
           </p>
         )}
       </div>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
     </section>
   );
 }

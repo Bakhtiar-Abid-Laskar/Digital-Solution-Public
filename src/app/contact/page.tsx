@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { siteConfig } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 import { PageBanner } from "@/components/ui/PageBanner";
@@ -8,8 +8,9 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { TrackedAnchor } from "@/components/ui/TrackedAnchor";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Digital Solution – Silchar, Assam",
-  description: "Visit us at Rangirkhari Tarani Road or call 7002204047 / 7002611748.",
+  title: "Contact Us | Digital Solution, Rangirkhari, Silchar",
+  description:
+    "Visit Digital Solution at Rangirkhari Tarani Road, Silchar, Assam or call 7002204047 / 7002611748 (Mon–Sat, 10:30 AM – 7:00 PM) for IT sales and support.",
   path: "/contact",
 });
 
@@ -130,6 +131,32 @@ export default function ContactPage() {
                   </div>
                 </li>
               </ul>
+
+              <div className="mt-5 border-t border-[var(--border)] pt-5">
+                <p className="font-heading text-[13px] font-bold text-[var(--ink)] uppercase">
+                  Follow Us
+                </p>
+                <div className="mt-2.5 flex items-center gap-2.5">
+                  <a
+                    href={siteConfig.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-[5px] bg-[#EEF4FF] text-[var(--blue-600)] transition-colors hover:bg-[var(--blue-600)] hover:text-white"
+                  >
+                    <FaFacebookF className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={siteConfig.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-[5px] bg-[#EEF4FF] text-[var(--blue-600)] transition-colors hover:bg-[var(--blue-600)] hover:text-white"
+                  >
+                    <FaInstagram className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
 
               <div className="mt-5 border-t border-[var(--border)] pt-5">
                 <TrackedAnchor

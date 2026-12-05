@@ -12,8 +12,9 @@ import { QuoteTriggerButton } from "@/components/forms/QuoteTriggerButton";
 import { TrackedAnchor } from "@/components/ui/TrackedAnchor";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Digital Solution – Trusted IT Partner in Silchar",
-  description: "8+ years of experience, certified engineers and genuine products.",
+  title: "About Digital Solution | IT Partner in Silchar, Assam",
+  description:
+    "12+ years of experience supplying and servicing computers, laptops, CCTV, biometric systems, and networks across Silchar and Barak Valley, Assam.",
   path: "/about",
 });
 
@@ -55,15 +56,18 @@ export default function AboutPage() {
       <section className="bg-white py-10 md:py-14">
         <div className="ds-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="font-heading text-[22px] font-bold text-[var(--ink)] uppercase md:text-[26px]">
+            <span className="font-heading inline-block rounded-[3px] border border-[var(--blue-600)]/25 bg-[#EEF4FF] px-3 py-1 text-[12px] font-bold tracking-[0.06em] text-[var(--ink)] uppercase">
+              12+ Years Experience
+            </span>
+            <h2 className="font-heading mt-3 text-[22px] font-bold text-[var(--ink)] uppercase md:text-[26px]">
               About Digital Solution
             </h2>
             {/* TODO: Confirm final story wording with the business owner */}
             <p className="mt-4 text-[15px] leading-[1.7] text-[var(--body)]">
-              Digital Solution provides reliable IT solutions for homes, shops, schools and offices.
-              For more than eight years we have supplied and serviced computers, laptops, CCTV,
-              biometric systems and networks with a focus on genuine products and fast, honest
-              support.
+              Digital Solution provides reliable IT solutions for homes, shops, schools and offices
+              across Silchar and Barak Valley. With 12+ years of experience, we have supplied and
+              serviced computers, laptops, CCTV, biometric systems and networks with a focus on
+              genuine products and fast, honest support.
             </p>
 
             <div className="mt-6 rounded-[6px] border border-[var(--border)] bg-[var(--surface-alt)] p-5">

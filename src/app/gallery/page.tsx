@@ -5,9 +5,9 @@ import { PageBanner } from "@/components/ui/PageBanner";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Recent Work Gallery in Silchar – Digital Solution",
+  title: "Installation & Repair Gallery | Digital Solution Silchar",
   description:
-    "View CCTV installation, office networking, biometric setup, server racks and PC repair work by Digital Solution, Silchar.",
+    "Explore CCTV camera setups, office structured cabling, biometric attendance systems, server racks, and PC repair work across Silchar and Barak Valley.",
   path: "/gallery",
 });
 

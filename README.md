@@ -45,9 +45,9 @@
 See `.env.example` for the full list:
 
 - `RESEND_API_KEY`: Resend API key for form emails
-- `CONTACT_TO_EMAIL`: Recipient inbox (`digitalsolution21@gmail.com`)
+- `CONTACT_TO_EMAIL`: Recipient inbox (`digitalsolutionsilchar@gmail.com`)
 - `CONTACT_FROM_EMAIL`: Verified sender email address
-- `NEXT_PUBLIC_SITE_URL`: Production canonical URL
+- `NEXT_PUBLIC_SITE_URL`: Production canonical URL (`https://digitalsolution.cc`)
 - `NEXT_PUBLIC_WHATSAPP_NUMBER`: WhatsApp number with country code (`917002204047`)
 - `NEXT_PUBLIC_GA_ID`: Google Analytics 4 measurement ID
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`: Cloudflare Turnstile keys

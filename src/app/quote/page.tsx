@@ -8,9 +8,9 @@ import { QuoteForm } from "@/components/forms/QuoteForm";
 import { TrackedAnchor } from "@/components/ui/TrackedAnchor";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Get a Quote – Digital Solution, Silchar",
+  title: "Request a Free IT Quote | Digital Solution, Silchar",
   description:
-    "Request a free quote for computers, laptops, CCTV installation, biometric attendance, networking or AMC in Silchar, Assam.",
+    "Request a free quote for computers, laptops, CCTV installation, biometric attendance, networking, or AMC across Silchar and Barak Valley, Assam.",
   path: "/quote",
 });
 

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { siteConfig } from "@/content/site";
 import { ButtonLink } from "../ui/Button";
 
@@ -54,16 +53,23 @@ export function Hero() {
               className="pointer-events-none absolute top-1/2 left-1/2 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1E88FF]/20 blur-3xl"
               aria-hidden="true"
             />
-            <Image
-              src={hero.image}
-              alt={hero.imageAlt}
-              width={1749}
-              height={899}
-              priority
-              unoptimized
-              sizes="(max-width: 767px) 94vw, (max-width: 1023px) 54vw, 660px"
-              className="relative z-10 h-auto w-full max-w-[480px] object-contain md:max-w-full"
-            />
+            <picture className="relative z-10 w-full max-w-[480px] md:max-w-full">
+              <source
+                media="(max-width: 767px)"
+                srcSet="/images/digital-solution-hero-products-mobile.webp"
+                type="image/webp"
+              />
+              {/* Native img inside picture enables responsive mobile WebP art direction without Next optimizer downscaling */}
+              <img
+                src={hero.image}
+                alt={hero.imageAlt}
+                width={1749}
+                height={899}
+                fetchPriority="high"
+                decoding="async"
+                className="h-auto w-full object-contain"
+              />
+            </picture>
           </div>
         </div>
       </div>

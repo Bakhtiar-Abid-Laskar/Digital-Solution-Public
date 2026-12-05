@@ -4,9 +4,9 @@ import { PageBanner } from "@/components/ui/PageBanner";
 import { ProductsCatalog } from "@/components/products/ProductsCatalog";
 
 export const metadata: Metadata = buildMetadata({
-  title: "IT Products & Accessories in Silchar – Digital Solution",
+  title: "IT Hardware & Peripherals Store | Digital Solution",
   description:
-    "Browse laptops, desktops, CCTV cameras, biometric devices, networking gear and peripherals in Silchar. Call for best price.",
+    "Browse laptops, desktop PCs, CCTV cameras, biometric devices, routers, printers, UPS, and upgrades in Silchar & Barak Valley. Call 7002204047 for prices.",
   path: "/products",
 });
 

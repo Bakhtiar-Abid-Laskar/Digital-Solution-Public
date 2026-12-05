@@ -37,7 +37,7 @@ test.describe("Home page functional checks", () => {
       page.getByRole("heading", { name: "AMC & ON-SITE SUPPORT", level: 3 })
     ).toBeVisible();
 
-    await expect(page.getByText("8+")).toBeVisible();
+    await expect(page.getByText("12+")).toBeVisible();
     await expect(page.getByText("1000+")).toBeVisible();
     await expect(page.getByText("5000+")).toBeVisible();
 

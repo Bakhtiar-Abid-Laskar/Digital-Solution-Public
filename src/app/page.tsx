@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { Hero } from "@/components/home/Hero";
 import { FeatureStrip } from "@/components/home/FeatureStrip";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
@@ -7,13 +8,15 @@ import { RecentWork } from "@/components/home/RecentWork";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Digital Solution – Computer, CCTV & Biometric Services in Silchar",
+  title: "Digital Solution | IT, CCTV & Laptop Service in Silchar",
   description:
-    "Computer and laptop sales and service, CCTV, biometric, networking and IT products in Silchar, Assam. Call 7002204047.",
+    "12+ years in Silchar & Barak Valley: computer & laptop sales and repair, CCTV cameras, biometric attendance, networking, IT products & AMC. Call 7002204047.",
   path: "/",
 });
 
 export default function HomePage() {
+  preload("/images/hero-bg.webp", { as: "image", type: "image/webp" });
+
   return (
     <>
       <Hero />

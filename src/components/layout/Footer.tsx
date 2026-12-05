@@ -6,13 +6,15 @@ import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { siteConfig } from "@/content/site";
 import { services } from "@/content/services";
 import { trackEvent } from "@/lib/analytics";
+import { useCookieConsent } from "../analytics/CookieConsentContext";
 import { Logo } from "../ui/Logo";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { setManageOpen } = useCookieConsent();
 
   return (
-    <footer className="bg-[var(--navy-950)] text-white">
+    <footer className="bg-[var(--navy-950)] pb-[64px] text-white md:pb-0">
       <div className="ds-container py-10 lg:py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-white/15">
           {/* Column 1: Brand */}
@@ -26,7 +28,7 @@ export function Footer() {
                 href={siteConfig.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Digital Solution on Facebook"
+                aria-label="Facebook"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-[var(--blue-500)] hover:bg-[var(--blue-600)]"
               >
                 <FaFacebookF className="h-3.5 w-3.5" aria-hidden="true" />
@@ -35,7 +37,7 @@ export function Footer() {
                 href={siteConfig.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Digital Solution on Instagram"
+                aria-label="Instagram"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-[var(--blue-500)] hover:bg-[var(--blue-600)]"
               >
                 <FaInstagram className="h-3.5 w-3.5" aria-hidden="true" />
@@ -197,6 +199,13 @@ export function Footer() {
               <Link href="/terms" className="hover:text-white">
                 Terms
               </Link>
+              <button
+                type="button"
+                onClick={() => setManageOpen(true)}
+                className="cursor-pointer hover:text-white"
+              >
+                Cookie Settings
+              </button>
             </span>
           </div>
           <p>

@@ -1,4 +1,17 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
+import { SiteSearch } from "@/components/ui/SiteSearch";
+
+export const metadata: Metadata = {
+  title: "Page Not Found (404) | Digital Solution, Silchar",
+  description:
+    "The page you requested could not be found on Digital Solution. Search our IT services and guides or return to the homepage.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function NotFound() {
   return (
@@ -14,9 +27,18 @@ export default function NotFound() {
           Page not found. Let us get you back on track.
         </p>
 
+        <div className="mx-auto mt-6 max-w-[540px]">
+          <Suspense fallback={null}>
+            <SiteSearch compact />
+          </Suspense>
+        </div>
+
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <ButtonLink href="/" variant="primary">
             Back to Home
+          </ButtonLink>
+          <ButtonLink href="/services" variant="outline-light">
+            Browse Services
           </ButtonLink>
           <ButtonLink href="/contact" variant="outline-light">
             Contact Us
