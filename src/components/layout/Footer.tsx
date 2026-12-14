@@ -209,11 +209,25 @@ export function Footer() {
             </span>
           </div>
           <p>
-            {siteConfig.footer.creditPrefix}{" "}
-            <span className="text-red-500" aria-label="love">
-              ♥
-            </span>{" "}
-            {siteConfig.footer.creditSuffix}
+            Website developed and designed by{" "}
+            <a
+              href="https://nilakshithenterprise.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white hover:underline"
+            >
+              nilakshithenterprise
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://bakhtiar-abid-laskar.github.io/bakhtiarabidlaskar.github.io/#hero"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white hover:underline"
+            >
+              Bakhtiar Abid Laskar
+            </a>
+            .
           </p>
         </div>
       </div>

@@ -61,8 +61,6 @@ export type SiteConfig = {
   footer: {
     description: string;
     quickLinks: NavLink[];
-    creditPrefix: string;
-    creditSuffix: string;
   };
 };
 
@@ -187,7 +185,5 @@ export const siteConfig: SiteConfig = {
       { label: "Blog", href: "/blog" },
       { label: "Contact Us", href: "/contact" },
     ],
-    creditPrefix: "Designed with",
-    creditSuffix: "for a Digital Future",
   },
 };
